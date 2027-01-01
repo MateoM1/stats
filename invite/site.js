@@ -15,7 +15,7 @@ let kept = null;
 try { kept = localStorage.getItem('lang') } catch { /* the same */ }
 setLang(kept || (navigator.language.startsWith('es') ? 'es' : 'en'));
 
-// An iPhone with STATS 1.1 opens an invitation in the app and never gets here. So whoever sees this page on an
+// An iPhone with STATS 2.0 opens an invitation in the app and never gets here. So whoever sees this page on an
 // iPhone doesn't have it, or still has 1.0: on to the App Store, which offers it or the update. Once per code:
 // the page stays behind it with the code, for when they come back.
 const onPhone = /iPhone|iPod|iPad/.test(navigator.userAgent)
