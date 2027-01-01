@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["NM9YR4MT45.com.mateomolina.stats"],
+        "components": [
+          { "/": "/join/*", "comment": "Invitations to a group; the code stands behind the #" },
+          { "/": "/friend/*", "comment": "Requests to be friends; the code stands behind the #" }
+        ]
+      }
+    ]
+  }
+}
