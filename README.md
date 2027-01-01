@@ -22,8 +22,8 @@ Branch: **main**, folder **/ (root)** → Save. Live in ~1 minute.
 
 | Field | Value |
 |---|---|
-| Support URL | https://mateom1.github.io/stats/ |
-| Privacy Policy URL | https://mateom1.github.io/stats/privacy/ |
+| Support URL | https://statslifetracker.com/ |
+| Privacy Policy URL | https://statslifetracker.com/privacy/ |
 | Marketing URL | (leave empty) |
 
 ## Updating
