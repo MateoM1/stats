@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join a group in STATS</title>
+<meta property="og:title" content="Join my group in STATS">
+<meta property="og:description" content="Track something together and build a map with your friends.">
+<meta property="og:image" content="https://mateom1.github.io/stats/icon.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon.jpg">
+<link rel="stylesheet" href="../invite/site.css">
+<style>
+  body{background:#2A2146;color:#F5F0FF;min-height:100vh;min-height:100svh}
+  .invite{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,7vw,88px);align-items:center;padding-block:12px 56px}
+  .invite img{width:min(280px,100%);height:auto;border-radius:26px}
+  h1{font-size:clamp(32px,5vw,54px)}
+  p{color:#CFC5E8;margin-top:16px}
+  .code{font:600 clamp(30px,5vw,42px)/1.2 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;color:#FFE3A1;margin-top:22px;user-select:all;-webkit-user-select:all}
+  .do{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .get{background:#F5F0FF;color:#2A2146}
+  .get.quiet{background:none;color:#F5F0FF;box-shadow:inset 0 0 0 1.5px rgba(245,240,255,.45)}
+  .small{font-size:16px}
+  [hidden]{display:none!important}
+  @media (max-width:700px){
+    .invite{grid-template-columns:1fr;gap:26px}
+    .invite picture{order:2}
+    .invite img{width:100%;height:min(58vw,300px);object-fit:cover;object-position:50% 62%}
+    .do{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="home" href="../"><img src="../icon.jpg" alt="">STATS</a>
+  <nav class="langs" aria-label="Language / Idioma">
+    <button value="en" aria-label="English">EN</button>
+    <button value="es" aria-label="Español">ES</button>
+  </nav>
+</header>
+<main class="wrap invite">
+  <picture><img class="pixels" src="../invite/castle.webp" width="216" height="430" alt=""></picture>
+  <div>
+    <div id="with" hidden>
+      <h1><span class="en">You're invited to a group</span><span class="es">Te invitaron a un grupo</span></h1>
+      <p class="code"></p>
+      <div class="do">
+        <a class="get" id="open"><span class="en">Open in STATS</span><span class="es">Abrir en STATS</span></a>
+        <a class="get quiet" data-store><span class="en">Get STATS</span><span class="es">Descargar STATS</span></a>
+      </div>
+      <p class="small"><span class="en">New to STATS? Install it, then come back to this page and tap Open in STATS. You can also type the code under Social, Join group.</span><span class="es">¿No tienes STATS? Instálala, vuelve a esta página y toca Abrir en STATS. También puedes escribir el código en Social, Unirse a un grupo.</span></p>
+    </div>
+    <div id="without">
+      <h1><span class="en">This link has no code</span><span class="es">Este enlace no trae un código</span></h1>
+      <p><span class="en">Ask your friend to share the invitation again from their group in STATS.</span><span class="es">Pide a tu amigo que comparta otra vez la invitación desde su grupo en STATS.</span></p>
+      <div class="do"><a class="get" data-store><span class="en">Get STATS</span><span class="es">Descargar STATS</span></a></div>
+    </div>
+  </div>
+</main>
+<script src="../invite/site.js"></script>
+<script>
+  // The code stands behind the #, which a browser never sends: whoever hosts this page does not see it.
+  function read() {
+    let code = location.hash.slice(1);
+    try { code = decodeURIComponent(code) } catch { /* not encoded properly: as it is */ }
+    code = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const fits = /^[A-HJKMNP-Z2-9]{8}$/.test(code);
+    document.getElementById('with').hidden = !fits;
+    document.getElementById('without').hidden = fits;
+    if (!fits) return;
+    document.querySelector('.code').textContent = code.slice(0, 4) + ' ' + code.slice(4);
+    document.getElementById('open').href = 'stats://join/' + code;
+  }
+  addEventListener('hashchange', read);
+  read();
+</script>
+</body>
+</html>

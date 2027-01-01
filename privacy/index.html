@@ -52,6 +52,8 @@
   p+p{margin-top:8px}
   ul{padding-left:20px;margin-top:6px}
   li{margin-top:4px}
+  ul+p{margin-top:8px}
+  li b,p b{color:var(--text)}
   a{color:var(--tint);text-decoration:none;font-weight:600}
   a:hover{text-decoration:underline}
   .lead{color:var(--text)}
@@ -71,7 +73,7 @@
 
   <article class="en">
     <h1>Privacy Policy</h1>
-    <p class="date">Effective September 25, 2026</p>
+    <p class="date">Effective January 1, 2027</p>
 
     <p class="lead">STATS stores your data on your device. There are no ads, no analytics, no trackers, and your data is never sold. Data leaves your device only for features you explicitly turn on — every case is listed below.</p>
 
@@ -79,27 +81,69 @@
     <p>Your categories, entries, goals, tasks, settings, and any photos you choose as screen backgrounds are kept in a local database on your iPhone. The app works fully offline. Notes attached to entries are deliberately short-lived — they are deleted automatically after a retention window you control; the numbers stay. Deleting the app deletes all of this local data.</p>
 
     <h2>Optional account and sync</h2>
-    <p>You can use STATS without an account. If you create one, we collect your email address and password (stored only in hashed form), plus the username, birth date, and country you may optionally add to your profile, and sync keeps a copy of your tracked data — categories, entries, goals, tasks, and related settings — on our server, hosted by Supabase, so your devices stay in step.</p>
+    <p>You can use STATS without an account. If you create one, we collect your email address and password (stored only in hashed form), plus the username, birth date, and country you may optionally add to your profile, and sync keeps a copy of your tracked data — categories, entries, goals, tasks, saved places, your character, and related settings — on our server, hosted by Supabase, so your devices stay in step.</p>
     <ul>
-      <li>You can delete your account, and everything stored on the server with it, at any time in Settings → Account.</li>
+      <li>You can delete your account, and everything stored on the server with it, at any time in Settings → Me → Account (in version 1.0: Settings → Account). What we may keep after that are reports, as described below, without your name or account.</li>
       <li>Your session token is kept in the iPhone's Keychain; it is never written to the database or included in backups.</li>
-      <li>Server data is kept only while your account exists.</li>
+      <li>Everything else on the server is kept only while your account exists.</li>
     </ul>
 
 
-    <h2>Voice logging (ElevenLabs)</h2>
-    <p>Voice logging is off unless you turn on “Share with ElevenLabs” and add your own ElevenLabs API key in Settings → API keys. When you record a voice log, the recording is sent from your device to ElevenLabs' Scribe speech-to-text service using your key, and the transcript is returned to your device. The audio file is deleted from your device after transcription and STATS keeps no copy. ElevenLabs' handling of the audio is governed by its <a href="https://elevenlabs.io/privacy" rel="noopener">privacy policy</a>.</p>
+    <h2>Groups</h2>
+    <p>Groups are optional and need an account. If you make or join one, we store on our server (hosted by Supabase):</p>
+    <ul>
+      <li><b>What the group shares:</b> its name, the unit it counts in, its map and challenges, and for each member the username, character, and the total per day of the one stat you choose for it. Members see this. They never see your individual logs or notes.</li>
+      <li><b>Invitations.</b> Anyone with a group's code or link can see its name, its map, and the usernames and characters in it before joining, but no totals.</li>
+      <li><b>Attempts to use a code</b>, for about a day, to prevent guessing. Without an account we only note that there was an attempt, not who made it.</li>
+      <li><b>Reports.</b> If you report a member, we store who reported whom, the reason, and the names, to review it.</li>
+    </ul>
+    <p>If you leave a group, your name and your totals are removed from it. What you added to the group's map stays as part of the map, without your name or account.</p>
 
-    <h2>AI icons and backgrounds (Reve)</h2>
-    <p>Also off unless you turn on “Share with Reve” and add your own Reve API key. When you generate a category icon or screen background, the description you typed is sent to Reve's image API with your key and the generated image is returned to your device, governed by Reve's <a href="https://reve.com/privacy" rel="noopener">privacy policy</a>.</p>
+    <h2>Friends and profiles</h2>
+    <p>Friends are optional and need an account. We store on our server (hosted by Supabase):</p>
+    <ul>
+      <li><b>Your card:</b> display name if you set one, username, your character, the day you joined, and whether you have STATS Plus. Your friends, people in your groups, and people you asked to be friends can see it. When someone uses your friend code, they see your username and display name.</li>
+      <li><b>Your friend code, friends and friend requests.</b> You can change the code at any time. We keep the times you tried a code or sent a request for about a day, to prevent abuse.</li>
+      <li><b>Achievements you turn on.</b> All are off by default. Your phone works them out from your logs and sends only the result you chose to show, such as a number of days and the name of the stat. Only accepted friends see them. If you hide one, it is deleted from our server. We also store which ones you chose, so that your other devices know; nobody else sees that.</li>
+      <li><b>People you block.</b> They can't see your card or ask to be friends, and they aren't told.</li>
+      <li><b>Reports.</b> If you report someone, we store who reported whom, the reason, and that person's names, to review it.</li>
+    </ul>
+    <p>Your logs, amounts and notes are never shown to friends. If you delete your account, your card, friends, requests, blocks and achievements are deleted. Reports are kept without your name or account.</p>
+
+    <h2>Group chats</h2>
+    <p>Group chats are optional and only work with an account. If you write in one, we process:</p>
+    <ul>
+      <li><b>Your messages and photos.</b> They are stored on our server (hosted by Supabase) and shown to the members of that group who can use the chat. Someone who joins later doesn't see earlier messages. Location, time and camera details are removed from a photo on your phone before it is sent.</li>
+      <li><b>Who opened a photo and when</b>, so that each person can open it only once. The sender sees how many people opened it, not who.</li>
+      <li><b>When you sent messages</b>, for one day, to prevent spam.</li>
+      <li><b>That you accepted the chat rules</b>, and, if you were excluded from chats, that you were and why.</li>
+    </ul>
+    <p><b>How long we keep them.</b> Messages and photos can no longer be read 48 hours after they were sent, and are deleted from our database shortly after, normally within about ten minutes. A photo is deleted earlier once everyone who could open it has done so. If you leave a group, are removed from it, or delete your account, your messages and photos in it are deleted right away. The app doesn't save chats on your phone, and they aren't part of its backups or exports.</p>
+    <p><b>The exception: reports.</b> If someone reports a message or a photo, we keep a private copy of it, with who sent it, who reported it and the reason, for 30 days, to review it and act on it. Then it is deleted. This copy is kept even if the original disappears or the account is deleted; in that case it is no longer linked to the account. Only we can see it.</p>
+    <p><b>Blocking.</b> If you block someone, we store that you did until you unblock them or one of the accounts is deleted. Neither of you sees the other's messages. The other person isn't told.</p>
+    <p><b>Not end-to-end encrypted.</b> Messages are encrypted on their way to our server, but whoever runs the server is technically able to read them while they are stored there. We only look at what is reported, or when the law requires it.</p>
+    <p><b>Screenshots.</b> Nobody can prevent another person from taking a screenshot or a photo of the screen. The app can't tell you about it.</p>
+    <p><b>Backups.</b> Our hosting provider makes no backups of this database, so what is deleted is not kept in one.</p>
+    <p>Chats aren't used for advertising, aren't sold, and aren't used for tracking. Questions: stats.developers@gmail.com</p>
+
+    <h2>Purchases</h2>
+    <p>Purchases are handled by Apple; we never see your payment details. If you have an account and buy STATS Plus or a bundle of maps or characters, our server stores what you bought, Apple's id of the purchase, and until when it runs, linked to your account, so that it can open group chats for people with Plus. It is deleted with your account.</p>
+
+    <h2>Voice logs</h2>
+    <p>From version 1.1 on: when you log by voice, STATS records you only while the microphone screen is listening. Your iPhone turns the recording into text itself, using Apple's speech recognition. The recording does not leave your iPhone and is deleted as soon as it has been turned into text, or if you cancel. The first time you use a language, your iPhone downloads its speech model from Apple; your recording is not part of that.</p>
+
+    <h2>If you still use version 1.0</h2>
+    <p>Groups, friends, chats, purchases and the camera are new in version 1.1 and don't exist in 1.0. Version 1.0 has two optional features that 1.1 removed. Both are off unless you turned on sharing and added your own API key. Voice logging sends your recording to ElevenLabs to turn it into text (<a href="https://elevenlabs.io/privacy" rel="noopener">their policy</a>). AI icons and backgrounds send the description you typed to Reve (<a href="https://reve.com/privacy" rel="noopener">their policy</a>). Your keys are kept in the iPhone's Keychain. Updating the app ends both and deletes the keys from your iPhone.</p>
 
     <h2>Exchange rates</h2>
-    <p>For currency conversion the app downloads a daily exchange-rate table from open.er-api.com. The request carries no personal data.</p>
+    <p>For currency conversion the app downloads a daily exchange-rate table from open.er-api.com (<a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>). The request carries no personal data.</p>
 
-    <h2>Location and microphone</h2>
+    <h2>Location, microphone, camera and photos</h2>
     <ul>
-      <li>Location (optional, while using the app) is used only to open the screen linked to a place you configured. It is processed on your device and never uploaded.</li>
+      <li>Location (optional, while using the app) is used only to open the screen linked to a place you configured. Where you are is checked on your device and never uploaded. The places you save are part of your data: if you have an account, sync also keeps them on our server, with their exact coordinates.</li>
       <li>The microphone is used only while you record a voice log.</li>
+      <li>The camera is used only to scan a friend’s or group’s QR code; no picture is kept.</li>
+      <li>From your photos, the app sees only the pictures you pick.</li>
     </ul>
 
     <h2>Your controls</h2>
@@ -107,7 +151,7 @@
       <li>Export your complete history to Excel or CSV at any time.</li>
       <li>Create a full local backup file, and restore from it, at any time.</li>
       <li>Delete your account and its server data in-app.</li>
-      <li>Revoke location and microphone access at any time in iOS Settings.</li>
+      <li>Revoke location, microphone and camera access at any time in iOS Settings.</li>
     </ul>
 
     <h2>Children</h2>
@@ -122,7 +166,7 @@
 
   <article class="es">
     <h1>Política de privacidad</h1>
-    <p class="date">Vigente desde el 25 de septiembre de 2026</p>
+    <p class="date">Vigente desde el 1 de enero de 2027</p>
 
     <p class="lead">STATS guarda tus datos en tu dispositivo. No hay anuncios, ni analíticas, ni rastreadores, y tus datos nunca se venden. Los datos salen de tu dispositivo solo por funciones que tú activas explícitamente — abajo está cada caso.</p>
 
@@ -130,27 +174,69 @@
     <p>Tus categorías, registros, metas, tareas, ajustes y las fotos que elijas como fondo de pantalla se guardan en una base de datos local en tu iPhone. La app funciona completamente sin conexión. Las notas de los registros son deliberadamente efímeras: se borran automáticamente tras un período que tú controlas; los números quedan. Al borrar la app se borran todos estos datos locales.</p>
 
     <h2>Cuenta y sincronización (opcionales)</h2>
-    <p>Puedes usar STATS sin cuenta. Si creas una, recogemos tu correo y tu contraseña (guardada solo en forma cifrada con hash), además del nombre de usuario, la fecha de nacimiento y el país que opcionalmente agregues a tu perfil, y la sincronización mantiene una copia de tus datos — categorías, registros, metas, tareas y ajustes relacionados — en nuestro servidor, alojado en Supabase, para que tus dispositivos estén al día.</p>
+    <p>Puedes usar STATS sin cuenta. Si creas una, recogemos tu correo y tu contraseña (guardada solo en forma cifrada con hash), además del nombre de usuario, la fecha de nacimiento y el país que opcionalmente agregues a tu perfil, y la sincronización mantiene una copia de tus datos — categorías, registros, metas, tareas, lugares guardados, tu personaje y ajustes relacionados — en nuestro servidor, alojado en Supabase, para que tus dispositivos estén al día.</p>
     <ul>
-      <li>Puedes eliminar tu cuenta, y con ella todo lo guardado en el servidor, cuando quieras en Ajustes → Cuenta.</li>
+      <li>Puedes eliminar tu cuenta, y con ella todo lo guardado en el servidor, cuando quieras en Ajustes → Yo → Cuenta (en la versión 1.0: Ajustes → Cuenta). Lo único que podemos conservar después son los reportes, como se describe abajo, sin tu nombre ni tu cuenta.</li>
       <li>Tu sesión se guarda en el Llavero (Keychain) del iPhone; nunca se escribe en la base de datos ni se incluye en los respaldos.</li>
-      <li>Los datos del servidor se conservan solo mientras exista tu cuenta.</li>
+      <li>Todo lo demás en el servidor se conserva solo mientras exista tu cuenta.</li>
     </ul>
 
 
-    <h2>Registro por voz (ElevenLabs)</h2>
-    <p>El registro por voz está desactivado a menos que actives “Compartir con ElevenLabs” y agregues tu propia clave API de ElevenLabs en Ajustes → Claves API. Al grabar un registro por voz, la grabación se envía desde tu dispositivo al servicio de transcripción Scribe de ElevenLabs con tu clave, y la transcripción vuelve a tu dispositivo. El archivo de audio se borra de tu dispositivo tras la transcripción y STATS no guarda copia. El tratamiento del audio por ElevenLabs se rige por su <a href="https://elevenlabs.io/privacy" rel="noopener">política de privacidad</a>.</p>
+    <h2>Grupos</h2>
+    <p>Los grupos son opcionales y requieren una cuenta. Si creas uno o te unes a uno, guardamos en nuestro servidor (alojado por Supabase):</p>
+    <ul>
+      <li><b>Lo que el grupo comparte:</b> su nombre, la unidad en que cuenta, su mapa y sus retos, y de cada miembro el nombre de usuario, el personaje y el total por día de la única estadística que elijas para él. Lo ven los miembros. Nunca ven tus registros uno por uno ni tus notas.</li>
+      <li><b>Invitaciones.</b> Quien tenga el código o el enlace de un grupo puede ver su nombre, su mapa y los nombres de usuario y personajes que hay en él antes de unirse, pero ningún total.</li>
+      <li><b>Los intentos de usar un código</b>, durante cerca de un día, para evitar que se adivinen. Sin cuenta solo anotamos que hubo un intento, no quién lo hizo.</li>
+      <li><b>Los reportes.</b> Si reportas a un miembro, guardamos quién reportó a quién, el motivo y los nombres, para revisarlo.</li>
+    </ul>
+    <p>Si sales de un grupo, tu nombre y tus totales se eliminan de él. Lo que aportaste al mapa del grupo se queda como parte del mapa, sin tu nombre ni tu cuenta.</p>
 
-    <h2>Íconos y fondos con IA (Reve)</h2>
-    <p>También desactivado salvo que actives “Compartir con Reve” y agregues tu propia clave API de Reve. Al generar el ícono de una categoría o un fondo de pantalla, la descripción que escribiste se envía a la API de imágenes de Reve con tu clave y la imagen generada vuelve a tu dispositivo, según la <a href="https://reve.com/privacy" rel="noopener">política de privacidad</a> de Reve.</p>
+    <h2>Amigos y perfiles</h2>
+    <p>Los amigos son opcionales y requieren una cuenta. Guardamos en nuestro servidor (alojado por Supabase):</p>
+    <ul>
+      <li><b>Tu tarjeta:</b> tu nombre visible si lo pusiste, tu nombre de usuario, tu personaje, el día en que te uniste y si tienes STATS Plus. La ven tus amigos, las personas de tus grupos y las personas a quienes les enviaste una solicitud. Quien usa tu código de amigo ve tu nombre de usuario y tu nombre visible.</li>
+      <li><b>Tu código de amigo, tus amigos y las solicitudes.</b> Puedes cambiar el código cuando quieras. Guardamos durante cerca de un día cuándo probaste un código o enviaste una solicitud, para evitar abusos.</li>
+      <li><b>Los logros que actives.</b> Todos están desactivados al principio. Tu teléfono los calcula a partir de tus registros y envía solo el resultado que elegiste mostrar, como un número de días y el nombre de la estadística. Solo los ven los amigos aceptados. Si ocultas uno, se elimina de nuestro servidor. También guardamos cuáles elegiste, para que tus otros dispositivos lo sepan; nadie más lo ve.</li>
+      <li><b>Las personas que bloquees.</b> No pueden ver tu tarjeta ni enviarte solicitudes, y no se les avisa.</li>
+      <li><b>Los reportes.</b> Si reportas a alguien, guardamos quién reportó a quién, el motivo y los nombres de esa persona, para revisarlo.</li>
+    </ul>
+    <p>Tus registros, cantidades y notas nunca se muestran a tus amigos. Si eliminas tu cuenta, se eliminan tu tarjeta, tus amigos, solicitudes, bloqueos y logros. Los reportes se conservan sin tu nombre ni tu cuenta.</p>
+
+    <h2>Chats de grupo</h2>
+    <p>Los chats de grupo son opcionales y solo funcionan con una cuenta. Si escribes en uno, tratamos:</p>
+    <ul>
+      <li><b>Tus mensajes y fotos.</b> Se guardan en nuestro servidor (alojado por Supabase) y se muestran a los miembros de ese grupo que pueden usar el chat. Quien entra después no ve los mensajes anteriores. Antes de enviar una foto, tu teléfono le quita la ubicación, la hora y los datos de la cámara.</li>
+      <li><b>Quién abrió una foto y cuándo</b>, para que cada persona pueda abrirla solo una vez. Quien la envió ve cuántas personas la abrieron, no quiénes.</li>
+      <li><b>Cuándo enviaste mensajes</b>, durante un día, para evitar el spam.</li>
+      <li><b>Que aceptaste las reglas del chat</b> y, si se te excluyó de los chats, ese hecho y el motivo.</li>
+    </ul>
+    <p><b>Cuánto tiempo los guardamos.</b> Los mensajes y las fotos dejan de poder leerse 48 horas después de enviarse y se eliminan de nuestra base de datos poco después, normalmente en unos diez minutos. Una foto se elimina antes si ya la abrieron todas las personas que podían hacerlo. Si sales de un grupo, te sacan de él o eliminas tu cuenta, tus mensajes y fotos de ese grupo se eliminan de inmediato. La app no guarda los chats en tu teléfono, y no forman parte de sus copias de seguridad ni de sus exportaciones.</p>
+    <p><b>La excepción: los reportes.</b> Si alguien reporta un mensaje o una foto, guardamos una copia privada, con quién lo envió, quién lo reportó y el motivo, durante 30 días, para revisarlo y actuar. Después se elimina. Esta copia se conserva aunque el original desaparezca o se elimine la cuenta; en ese caso ya no queda vinculada a la cuenta. Solo nosotros podemos verla.</p>
+    <p><b>Bloqueos.</b> Si bloqueas a alguien, guardamos ese dato hasta que lo desbloquees o se elimine una de las cuentas. Ninguno ve los mensajes del otro. A la otra persona no se le avisa.</p>
+    <p><b>Sin cifrado de extremo a extremo.</b> Los mensajes viajan cifrados hasta nuestro servidor, pero quien administra el servidor puede técnicamente leerlos mientras están guardados. Solo miramos lo que se reporta, o cuando la ley lo exige.</p>
+    <p><b>Capturas de pantalla.</b> Nadie puede impedir que otra persona haga una captura o una foto de la pantalla. La app no puede avisarte.</p>
+    <p><b>Copias de seguridad.</b> Nuestro proveedor no hace copias de seguridad de esta base de datos, así que lo eliminado no queda en ninguna.</p>
+    <p>Los chats no se usan para publicidad, no se venden y no se usan para rastrearte. Preguntas: stats.developers@gmail.com</p>
+
+    <h2>Compras</h2>
+    <p>Las compras las gestiona Apple; nunca vemos tus datos de pago. Si tienes una cuenta y compras STATS Plus o un paquete de mapas o personajes, nuestro servidor guarda qué compraste, el identificador de la compra de Apple y hasta cuándo dura, vinculado a tu cuenta, para poder abrir los chats de grupo a quienes tienen Plus. Se elimina con tu cuenta.</p>
+
+    <h2>Registros por voz</h2>
+    <p>Desde la versión 1.1: cuando registras por voz, STATS te graba solo mientras la pantalla del micrófono está escuchando. Tu iPhone convierte la grabación en texto por sí mismo, con el reconocimiento de voz de Apple. La grabación no sale de tu iPhone y se borra en cuanto se convierte en texto, o si cancelas. La primera vez que usas un idioma, tu iPhone descarga de Apple su modelo de voz; tu grabación no forma parte de esa descarga.</p>
+
+    <h2>Si todavía usas la versión 1.0</h2>
+    <p>Los grupos, los amigos, los chats, las compras y la cámara son nuevos en la versión 1.1 y no existen en la 1.0. La versión 1.0 tiene dos funciones opcionales que la 1.1 eliminó. Ambas están desactivadas salvo que hayas activado compartir y agregado tu propia clave API. El registro por voz envía tu grabación a ElevenLabs para convertirla en texto (<a href="https://elevenlabs.io/privacy" rel="noopener">su política</a>). Los íconos y fondos con IA envían la descripción que escribiste a Reve (<a href="https://reve.com/privacy" rel="noopener">su política</a>). Tus claves se guardan en el Llavero del iPhone. Al actualizar la app, ambas terminan y las claves se borran de tu iPhone.</p>
 
     <h2>Tipos de cambio</h2>
-    <p>Para la conversión de monedas, la app descarga una tabla diaria de tipos de cambio de open.er-api.com. La solicitud no lleva ningún dato personal.</p>
+    <p>Para la conversión de monedas, la app descarga una tabla diaria de tipos de cambio de open.er-api.com (<a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>). La solicitud no lleva ningún dato personal.</p>
 
-    <h2>Ubicación y micrófono</h2>
+    <h2>Ubicación, micrófono, cámara y fotos</h2>
     <ul>
-      <li>La ubicación (opcional, mientras usas la app) se usa solo para abrir la pantalla vinculada a un lugar que configuraste. Se procesa en tu dispositivo y nunca se sube.</li>
+      <li>La ubicación (opcional, mientras usas la app) se usa solo para abrir la pantalla vinculada a un lugar que configuraste. Dónde estás se comprueba en tu dispositivo y nunca se sube. Los lugares que guardas son parte de tus datos: si tienes una cuenta, la sincronización también los guarda en nuestro servidor, con sus coordenadas exactas.</li>
       <li>El micrófono se usa solo mientras grabas un registro por voz.</li>
+      <li>La cámara se usa solo para leer el código QR de un amigo o de un grupo; no se guarda ninguna imagen.</li>
+      <li>De tus fotos, la app solo ve las que eliges.</li>
     </ul>
 
     <h2>Tus controles</h2>
@@ -158,7 +244,7 @@
       <li>Exporta tu historial completo a Excel o CSV cuando quieras.</li>
       <li>Crea un respaldo local completo, y restáuralo, cuando quieras.</li>
       <li>Elimina tu cuenta y sus datos del servidor desde la app.</li>
-      <li>Revoca el acceso a la ubicación y al micrófono cuando quieras en Ajustes de iOS.</li>
+      <li>Revoca el acceso a la ubicación, al micrófono y a la cámara cuando quieras en Ajustes de iOS.</li>
     </ul>
 
     <h2>Menores</h2>
@@ -172,8 +258,8 @@
   </article>
 
   <footer>
-    <span class="en"><a href="../">Support</a> · © 2026 STATS</span>
-    <span class="es"><a href="../">Soporte</a> · © 2026 STATS</span>
+    <span class="en"><a href="../">Support</a> · © 2027 STATS</span>
+    <span class="es"><a href="../">Soporte</a> · © 2027 STATS</span>
   </footer>
 </main>
 <script>
