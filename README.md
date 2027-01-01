@@ -1,6 +1,10 @@
 # STATS website (GitHub Pages)
 
-Static support + privacy pages for the App Store listing. No build step.
+The home page of STATS and the support, privacy and invitation pages around it. No build step.
+
+- `index.html`, `start.*`, `tower.*`, `site.js`, `tower/`: the home page, a tower climbed by scrolling up.
+- `support/`: contact and common questions. The App Store's support link leads to the home page, which links here.
+- Lines with the class `soon` in `index.html` say what comes with the next update: take them out once it is in the App Store.
 
 ## Publish (one time)
 

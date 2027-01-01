@@ -1,133 +1,212 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STATS — Support</title>
-<meta name="description" content="Support and contact for STATS, the universal personal tracker for iPhone.">
+<title>STATS: count what you do</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="STATS is an iPhone app for counting anything in one tap. Log something here, then scroll up to see where it goes.">
+<meta property="og:title" content="STATS: count what you do">
+<meta property="og:description" content="Count anything in one tap. What you count builds a world. For iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://statslifetracker.com/">
+<meta property="og:image" content="https://statslifetracker.com/tower/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pixel art hall where logs pile up as books, coins and dumbbells, with characters looking out from behind them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1628">
+<meta name="apple-itunes-app" content="app-id=6811161106">
+<link rel="canonical" href="https://statslifetracker.com/">
 <link rel="icon" href="icon.jpg">
+<link rel="apple-touch-icon" href="icon.jpg">
 <script>
   // Supabase sends password-reset links to the Site URL (this page) with the session in the
   // fragment; hand them to the reset page.
   if (/(^|[#&])(type=recovery|error_code=)/.test(location.hash)) location.replace('reset/' + location.hash);
 </script>
-<style>
-  :root{
-    --bg-top:#F0F2F5; --bg-bottom:#E1E6EB;
-    --text:#1A2126; --dim:#3D4752;
-    --card:rgba(0,0,0,.05); --card-raised:rgba(0,0,0,.08);
-    --tint:#42618A;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg-top:#252D34; --bg-bottom:#0C0F13;
-      --text:#E8EDF0; --dim:#BDC4CC;
-      --card:rgba(255,255,255,.055); --card-raised:rgba(255,255,255,.10);
-      --tint:#8CADD4;
-    }
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{height:100%}
-  body{
-    min-height:100vh;
-    background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom)) fixed;
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.55;
-    padding:32px 20px 48px;
-  }
-  main{max-width:640px;margin:0 auto}
-  html[data-l="en"] .es{display:none}
-  html[data-l="es"] .en{display:none}
-  header{display:flex;align-items:center;gap:16px;margin-bottom:28px}
-  header img{width:64px;height:64px;border-radius:16px;display:block}
-  header .name{font-size:28px;font-weight:800;letter-spacing:.04em}
-  header .tag{color:var(--dim);font-size:15px;margin-top:2px}
-  .langs{margin-left:auto;display:flex;background:var(--card);border-radius:22px;padding:3px}
-  .langs button{
-    border:0;background:transparent;color:var(--dim);font:inherit;font-size:13px;
-    font-weight:600;padding:5px 12px;border-radius:19px;cursor:pointer;
-  }
-  .langs button[aria-pressed="true"]{background:var(--card-raised);color:var(--text)}
-  .card{background:var(--card);border-radius:24px;padding:24px 26px;margin-bottom:16px}
-  h2{font-size:17px;font-weight:700;margin-bottom:10px}
-  p{color:var(--dim);font-size:15px}
-  p+p{margin-top:8px}
-  a{color:var(--tint);text-decoration:none;font-weight:600}
-  a:hover{text-decoration:underline}
-  .mail{
-    display:inline-block;margin-top:14px;background:var(--card-raised);
-    border-radius:22px;padding:10px 20px;font-size:15px;
-  }
-  ul{list-style:none}
-  li{color:var(--dim);font-size:15px;padding:10px 0}
-  li+li{border-top:1px solid var(--card)}
-  li b{color:var(--text);display:block;margin-bottom:2px;font-weight:600}
-  footer{margin-top:28px;text-align:center;color:var(--dim);font-size:13px}
-  footer a{font-weight:600}
-</style>
+<link rel="stylesheet" href="tower.css">
+<link rel="stylesheet" href="start.css">
 </head>
 <body>
-<main>
-  <header>
-    <img src="icon.jpg" alt="STATS app icon">
-    <div>
-      <div class="name">STATS</div>
-      <div class="tag en">Track anything, in seconds.</div>
-      <div class="tag es">Registra todo en segundos.</div>
-    </div>
-    <nav class="langs" aria-label="Language">
-      <button id="btn-en" onclick="setLang('en')">EN</button>
-      <button id="btn-es" onclick="setLang('es')">ES</button>
-    </nav>
-  </header>
 
-  <div class="card">
-    <div class="en">
-      <h2>Support</h2>
-      <p>Questions, problems, or ideas — write and I'll get back to you.</p>
-      <a class="mail" href="mailto:stats.developers@gmail.com">stats.developers@gmail.com</a>
-    </div>
-    <div class="es">
-      <h2>Soporte</h2>
-      <p>Preguntas, problemas o ideas — escríbeme y te respondo.</p>
-      <a class="mail" href="mailto:stats.developers@gmail.com">stats.developers@gmail.com</a>
-    </div>
-  </div>
+<header>
+  <nav class="langs" aria-label="Language / Idioma">
+    <button value="en" aria-label="English">EN</button><button value="es" aria-label="Español">ES</button>
+  </nav>
+  <a class="help" href="support/"><span class="en">Support</span><span class="es">Ayuda</span></a>
+  <a class="get" data-store><span class="en">Get the app</span><span class="es">Descargar</span></a>
+</header>
 
-  <div class="card">
-    <div class="en">
-      <h2>Common questions</h2>
-      <ul>
-        <li><b>Where is my data?</b> On your iPhone. It only leaves your device if you create an account and turn on sync, or share something with friends or a group. Details in the <a href="privacy/">privacy policy</a>.</li>
-        <li><b>Can I export everything?</b> Yes — Settings exports your full history to Excel or CSV anytime.</li>
-        <li><b>How do I delete my account?</b> Settings → Me → Account → Delete account (in version 1.0: Settings → Account). It removes the account and everything stored on the server.</li>
-      </ul>
-    </div>
-    <div class="es">
-      <h2>Preguntas frecuentes</h2>
-      <ul>
-        <li><b>¿Dónde están mis datos?</b> En tu iPhone. Solo salen de tu dispositivo si creas una cuenta y activas la sincronización, o si compartes algo con amigos o un grupo. Detalles en la <a href="privacy/">política de privacidad</a>.</li>
-        <li><b>¿Puedo exportar todo?</b> Sí — desde Ajustes exportas tu historial completo a Excel o CSV cuando quieras.</li>
-        <li><b>¿Cómo elimino mi cuenta?</b> Ajustes → Yo → Cuenta → Eliminar cuenta (en la versión 1.0: Ajustes → Cuenta). Borra la cuenta y todo lo guardado en el servidor.</li>
-      </ul>
-    </div>
-  </div>
+<!-- The page begins at the bottom: the first floor in here is the lowest one on the screen (column-reverse in tower.css). -->
+<div class="climb" tabindex="-1"><main class="world">
 
-  <footer>
-    <span class="en"><a href="privacy/">Privacy Policy</a> · © 2027 STATS</span>
-    <span class="es"><a href="privacy/">Política de privacidad</a> · © 2027 STATS</span>
-  </footer>
-</main>
-<script>
-  function setLang(l){
-    document.documentElement.setAttribute('data-l', l);
-    document.documentElement.lang = l;
-    localStorage.setItem('lang', l);
-    document.getElementById('btn-en').setAttribute('aria-pressed', l === 'en');
-    document.getElementById('btn-es').setAttribute('aria-pressed', l === 'es');
-  }
-  setLang(localStorage.getItem('lang') || (navigator.language.startsWith('es') ? 'es' : 'en'));
-</script>
+  <!-- The foot of the tower, in two screens (start.js). The first one is the tool as STATS began. The second one stays while a chart grows over it from right to left; then it turns, pixel by pixel, into the hall that was behind it all along, and the ladder comes down to its highest step. -->
+  <section class="start" id="f0" data-tint="tool">
+    <div class="pane one">
+      <div class="tool">
+        <svg class="steps" aria-hidden="true"><path class="fill"/><path class="edge"/></svg>
+        <p class="num"></p>
+        <div class="say"><h1 class="nm" aria-label="STATS"><svg viewBox="0 0 216 96" aria-hidden="true"><path d="M36.5 29.6L32.5 25.6L27.0 23.4L20.8 23.2L15.1 25.2L10.9 29.1L8.9 34.0L9.5 39.2L12.5 43.8L17.5 46.9L23.5 48.0L29.6 49.1L34.7 52.2L37.8 56.8L38.4 62.0L36.4 66.9L32.1 70.8L26.3 72.8L20.0 72.6L14.3 70.4L10.3 66.4M47.5 23.0L80.5 23.0M64.0 23.0L64.0 73.0M89.5 73.0L108.0 23.0L126.5 73.0M95.8 56.0L120.2 56.0M135.5 23.0L168.5 23.0M152.0 23.0L152.0 73.0M205.5 29.6L201.5 25.6L196.0 23.4L189.8 23.2L184.1 25.2L179.9 29.1L177.9 34.0L178.5 39.2L181.5 43.8L186.5 46.9L192.5 48.0L198.6 49.1L203.7 52.2L206.8 56.8L207.4 62.0L205.4 66.9L201.1 70.8L195.3 72.8L189.0 72.6L183.3 70.4L179.3 66.4"/></svg><svg class="t" viewBox="0 0 170 78" aria-hidden="true"><path d="M29.3 24.7L26.2 21.5L21.8 19.8L17.0 19.7L12.6 21.2L9.3 24.2L7.7 28.1L8.2 32.2L10.6 35.7L14.4 38.1L19.1 39.0L23.9 39.9L27.9 42.3L30.3 45.8L30.7 49.9L29.2 53.8L25.8 56.8L21.3 58.3L16.4 58.2L12.0 56.5L8.8 53.3M37.8 19.5L63.6 19.5M50.7 19.5L50.7 58.5M70.6 58.5L85.0 19.5L99.4 58.5M75.5 45.2L94.5 45.2M106.4 19.5L132.2 19.5M119.3 19.5L119.3 58.5M161.0 24.7L157.9 21.5L153.6 19.8L148.8 19.7L144.3 21.2L141.0 24.2L139.5 28.1L139.9 32.2L142.3 35.7L146.2 38.1L150.9 39.0L155.7 39.9L159.6 42.3L162.0 45.8L162.5 49.9L160.9 53.8L157.5 56.8L153.0 58.3L148.1 58.2L143.7 56.5L140.5 53.3"/></svg></h1>
+          <p class="lead"><span class="en">Count anything.<br>One tap and it is saved.</span><span class="es">Cuenta lo que sea.<br>Un toque y queda guardado.</span></p>
+          <div class="kinds"></div>
+          <button class="log"></button>
+          <p class="done" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <div class="track"><div class="pane two">
+      <div class="hall"><i class="horn"></i><img class="px gear a" data-move="hl-gear-a" alt=""><img class="px gear b" data-move="hl-gear-b" alt=""><img class="px gear c" data-move="hl-gear-c" alt="">
+        <div class="window w1"><img class="px" data-move="crew-wave2" alt=""></div>
+        <div class="cols"></div>
+        <div class="talk"><p class="head"><span class="en">Every log<br>goes somewhere.</span><span class="es">Cada registro<br>llega a un lugar.</span></p><div class="adds"></div><p class="sum"></p><div class="window w2"><img class="px" data-move="crew-cheer" alt=""></div><div class="window w3"><img class="px" data-move="crew-hammer2" alt=""></div></div>
+      </div>
+      <canvas class="veil px" aria-hidden="true"></canvas>
+      <div class="tool">
+        <svg class="steps" aria-hidden="true"><path class="fill"/><path class="edge"/></svg>
+        <div class="talk"><h2 class="head"><span class="en">Pages, reps, hours.<br>Anything counts.</span><span class="es">Páginas, reps, horas.<br>Todo cuenta.</span></h2><div class="adds"></div><p class="sum"></p></div>
+      </div>
+      <div class="guests" aria-hidden="true"><i class="guest"><img class="px" data-move="peek-student" alt=""></i><i class="guest"><img class="px" data-move="hello-princess" alt=""></i><i class="guest"><img class="px" data-move="hello-pirate" alt=""></i></div>
+    </div></div>
+    <div class="over"><div class="stay"><canvas class="sparks" aria-hidden="true"></canvas><button class="hint"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M3 10 12 2l9 8"/></svg><span></span></button></div></div>
+  </section>
+
+  <section class="floor" id="f1" data-tint="garden" data-wall="damask" style="--led:url(tower/l-wood.webp)">
+    <div class="in">
+      <h2 class="cap"><span class="en">Your logs stack up</span><span class="es">Tus registros se acumulan</span></h2>
+      <div class="pile"></div>
+    </div>
+    <button class="more"><span class="en">Log one more</span><span class="es">Anota uno más</span></button>
+  </section>
+
+  <div class="deck" data-of="read" data-tint="people" data-with="big-student:1 crew-hammer2:3 crew-cheer2:6"></div>
+
+  <section class="floor" id="f2" data-tint="people" style="--led:url(tower/l-gold.webp)" data-wall="bank">
+    <div class="in">
+      <h2 class="cap"><span class="en">Who is climbing?</span><span class="es">¿Quién sube?</span></h2>
+      <p class="glass mid"><span class="en">Twenty people to start from. In the app you change the hair, the clothes and what they carry. <i class="soon">People, places and groups come with the next update.</i></span><span class="es">Veinte personajes para empezar. En la app les cambias el pelo, la ropa y lo que llevan. <i class="soon">Personajes, lugares y grupos llegan con la próxima actualización.</i></span></p>
+      <div class="glass who">
+        <div class="stage"><img class="px hero" alt=""><button class="dice" aria-label="Mix one up / Mezclar"><svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M1 0h10v1h1v10h-1v1H1v-1H0V1h1z" fill="#150b12"/><path d="M1 1h10v10H1z" fill="#fff6d8"/><path d="M1 9h10v2H1z" fill="#c8b48c"/><path d="M3 3h2v2H3zM7 6h2v2H7zM7 3h2v2H7zM3 6h2v2H3z" fill="#b43a34"/></svg></button><p class="name" aria-live="polite"></p></div>
+        <div class="cast" role="radiogroup" aria-label="Who is climbing? / ¿Quién sube?"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="deck" data-of="coffee" data-tint="bricks" data-with="big-everyday:0 crew-saw:3 big-tennis:6"></div>
+
+  <section class="floor" id="f3" data-tint="bricks" data-wall="rooms" style="--led:url(tower/l-tiles.webp)">
+    <div class="in">
+      <h2 class="cap"><span class="en">A place for every number</span><span class="es">Un lugar para cada número</span></h2>
+      <p class="glass mid"><span class="en">There are 108 places in the app. These have just begun. Open one to see how it ends.</span><span class="es">En la app hay 108 lugares. Estos acaban de empezar. Abre uno para ver cómo termina.</span></p>
+      <div class="rooms"></div>
+    </div>
+  </section>
+
+  <div class="deck" data-of="run" data-tint="dusk" data-with="crew-wave:1 big-wallstreet:3 crew-chisel:5"></div>
+
+  <section class="floor" id="f4" data-tint="dusk" data-wall="season" style="--led:url(tower/l-steel.webp)">
+    <div class="in">
+      <h2 class="cap"><span class="en">Come back tomorrow</span><span class="es">Vuelve mañana</span></h2>
+      <p class="glass mid"><span class="en">Set a goal and a number of weeks. Every log adds to the place, and it waits for you on the days without one.</span><span class="es">Pon una meta y un número de semanas. Cada registro suma al lugar, y los días sin registros te espera.</span></p>
+      <div class="season">
+        <div class="scene city" role="img"><span class="when"></span><span class="pill"></span><b class="badge"></b></div>
+        <div class="card"><div class="top"><b class="day"></b><span class="what"></span></div><div class="line"><input type="range" min="0" max="28" value="11" aria-label="Day of the season / Día de la temporada"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="deck" data-of="money" data-tint="sweets" data-with="big-princess:0 big-boxer:4 crew-admire:6"></div>
+
+  <section class="floor" id="f5" data-tint="sweets" data-wall="less" style="--led:url(tower/l-stone.webp)">
+    <div class="in">
+      <h2 class="cap"><span class="en">Less is a number too</span><span class="es">Menos también cuenta</span></h2>
+      <div class="two turn">
+        <div class="win c stone less" role="img"></div>
+        <div class="col">
+          <p class="glass"><span class="en">Cutting down on something? Set a limit. Your people build a castle, and every slip hits it.</span><span class="es">¿Quieres hacer algo menos? Pon un límite. Tu gente construye un castillo, y cada desliz lo golpea.</span></p>
+          <div class="card limit"><div class="top"><span><span class="en">Sweets, limit 4</span><span class="es">Dulces, límite 4</span></span><b></b></div><div class="line"></div></div>
+          <button class="hit" id="slip" aria-live="polite"><b></b></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="deck" data-of="reps" data-tint="forest" data-with="crew-flag:0 big-hunter:3 crew-cheer:6"></div>
+
+  <section class="floor" id="f6" data-tint="forest" data-wall="friends" style="--led:url(tower/l-wood.webp)">
+    <div class="in">
+      <h2 class="cap"><span class="en">Friends in high places</span><span class="es">Amigos en las alturas</span></h2>
+      <p class="glass mid"><span class="en">Up to ten friends share one place. They see your totals for each day. They never see your notes or anything else you track.</span><span class="es">Hasta diez amigos comparten un lugar. Ven tus totales de cada día. Nunca ven tus notas ni nada más de lo que registras.</span></p>
+      <div class="pair">
+        <div class="win c bulbs"><img class="px" data-move="g-fire" alt="Six friends around their campfires / Seis amigos junto a sus fogatas"></div>
+        <div class="win c snow"><img class="px" data-move="g-castle" alt="Four friends building a castle in the clouds / Cuatro amigos construyen un castillo en las nubes"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="deck" data-of="sleep" data-tint="night" data-with="big-basketball:0 crew-carry:3 crew-wave2:6"></div>
+
+  <section class="floor" id="support" data-tint="night" data-wall="help" style="--led:url(tower/l-stone.webp)">
+    <div class="in">
+      <h2 class="cap"><span class="en">Before you jump in</span><span class="es">Antes de empezar</span></h2>
+      <div class="two">
+      <div class="doors">
+        <details><summary><span class="en">What can I count?</span><span class="es">¿Qué puedo contar?</span></summary>
+          <p><span class="en">Anything with a number: pages, money, hours, push-ups, cups of coffee. You choose its name and its unit.</span><span class="es">Todo lo que tenga un número: páginas, dinero, horas, flexiones, tazas de café. Tú eliges el nombre y la unidad.</span></p></details>
+        <details><summary><span class="en">Do I have to play?</span><span class="es">¿Tengo que jugar?</span></summary>
+          <p><span class="en">No. Every new stat opens as a plain chart. The round button shows its place whenever you want it.</span><span class="es">No. Cada registro nuevo se abre como una gráfica. El botón redondo muestra su lugar cuando tú quieras.</span></p></details>
+        <details><summary><span class="en">What if I miss a day?</span><span class="es">¿Y si me salto un día?</span></summary>
+          <p><span class="en">The place waits. You can also add what you forgot and set the day it belongs to.</span><span class="es">El lugar te espera. También puedes anotar lo que olvidaste y poner el día que le toca.</span></p></details>
+        <details><summary><span class="en">Is there an account?</span><span class="es">¿Hay que crear una cuenta?</span></summary>
+          <p><span class="en">Only for groups and for sync between devices. Everything else stays on your iPhone. Settings exports your history to Excel or CSV and can delete the account: <a href="support/">this is how</a>. More in the <a href="privacy/">privacy policy</a>.</span><span class="es">Solo para los grupos y para sincronizar entre dispositivos. Lo demás se queda en tu iPhone. En Ajustes exportas tu historial a Excel o CSV y puedes eliminar la cuenta: <a href="support/">así se hace</a>. Más en la <a href="privacy/">política de privacidad</a>.</span></p></details>
+      </div>
+      <div class="glass write"><p><span class="en">Something else? Write to me:</span><span class="es">¿Otra cosa? Escríbeme:</span></p>
+        <p><a href="mailto:stats.developers@gmail.com">stats.developers<wbr>@gmail.com</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="roof" id="top" data-tint="roof">
+    <img class="px moon" src="tower/moon.webp" alt="" loading="lazy">
+    <img class="px flag" data-move="flag" alt="">
+    <div class="glass receipt">
+      <dl>
+        <div><dt><span class="en">Climbing</span><span class="es">Escalada</span></dt><dd id="metres"></dd></div>
+        <div><dt><span class="en">Time</span><span class="es">Tiempo</span></dt><dd id="time"></dd></div>
+        <div><dt><span class="en">Climber</span><span class="es">Sube</span></dt><dd id="climber"></dd></div>
+      </dl>
+      <div class="mine-line" role="img" aria-label="Your climb as a chart / Tu escalada en una gráfica"></div>
+    </div>
+    <h2 class="cap"><span class="en">That was one log</span><span class="es">Eso fue un registro</span></h2>
+    <p class="now"><span class="en">Now count something you care about.</span><span class="es">Ahora cuenta algo que te importe.</span></p>
+    <a class="hit" data-store><b><span class="en">Get it on the App Store</span><span class="es">Ver en el App Store</span></b></a>
+    <p class="soon"><span class="en">People, places and groups come with the next update.</span><span class="es">Personajes, lugares y grupos llegan con la próxima actualización.</span></p>
+    <footer>
+      <a href="support/"><span class="en">Support</span><span class="es">Ayuda</span></a>
+      <a href="privacy/"><span class="en">Privacy policy</span><span class="es">Política de privacidad</span></a>
+      <span class="en">For iPhone with iOS 18 or later</span><span class="es">Para iPhone con iOS 18 o posterior</span>
+      <span>© 2027 STATS</span>
+      <button data-go="f0"><span class="en">Fall back down</span><span class="es">Caer hasta abajo</span></button>
+    </footer>
+  </section>
+
+  <div class="ladder" aria-hidden="true"><button class="climber" tabindex="-1"><b class="tag"></b><i></i></button></div>
+  <div class="clouds" aria-hidden="true"></div>
+</main></div>
+
+<nav class="lift" aria-label="Floors / Pisos">
+  <button popovertarget="floors" aria-label="Choose a floor / Elegir piso"><b></b></button>
+  <div id="floors" popover></div>
+</nav>
+
+<dialog id="look">
+  <form method="dialog"><button aria-label="Close / Cerrar">×</button></form>
+  <div class="win o wood"></div>
+  <p class="name"></p>
+</dialog>
+
+<script src="site.js"></script>
+<script src="tower.js"></script>
+<script src="start.js"></script>
 </body>
 </html>

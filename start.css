@@ -1,0 +1,106 @@
+/* The foot of the tower. Below, the tool as STATS began; above it a chart that grows while one climbs and then dissolves into the hall behind it.
+   The tool and the hall have everything in the same places, so one can turn into the other. */
+.start{--more:4.75;position:relative;width:100%;height:calc(100dvh*(2 + var(--more)) + var(--p)*32);z-index:2;--a:#3d63d6;--b:#43298f;--c:#2a9fc4;--fl:calc(var(--p)*20);--cw:calc(var(--p)*48);--ch:calc(var(--p)*12)}
+.start::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--p)*64);background:url(tower/turf.webp) top center/calc(var(--p)*720) auto repeat-x;image-rendering:pixelated;z-index:2;pointer-events:none}
+#f1{margin-bottom:calc(var(--p)*-32)}
+.pane{width:100%;height:100dvh;overflow:hidden}.pane>*{position:absolute;inset:0;width:100%;height:100%}
+.one{position:absolute;inset:auto 0 0;background:linear-gradient(var(--a),var(--b))}
+.track,.over{position:absolute;inset:calc(var(--p)*32) 0 0;display:flex;flex-direction:column;justify-content:flex-end}.track{bottom:100dvh}.over{pointer-events:none;z-index:3}
+.two{flex:none;position:sticky;bottom:0;background:linear-gradient(var(--c),var(--a))}
+.stay{flex:none;position:sticky;bottom:0;height:100dvh;overflow:hidden}.sparks{position:absolute;inset:0;width:100%;height:100%}
+.veil{pointer-events:none}.veil.off,.whole .hall{visibility:hidden}
+.pxt{color:#ffe9c4;white-space:nowrap}
+.plate{font-size:16px;line-height:24px;padding:0 8px;background:#2a1720;box-shadow:var(--ring)}
+
+/* the tool */
+.say{position:absolute;left:calc(max(0px,50% - var(--p)*300) + var(--p)*66);top:var(--top);width:calc(var(--p)*216);display:grid;justify-items:start;gap:var(--gap);--top:clamp(150px,21dvh,230px);--gap:18px}
+.nm{width:calc(var(--p)*216);height:calc(var(--p)*72);position:relative;margin-left:calc(var(--p)*-8)}.nm>*{position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(var(--p)*216);height:calc(var(--p)*96)}.nm .t{display:none}
+.nm svg,.steps{fill:none;stroke:#fff;stroke-linejoin:round;stroke-linecap:round;overflow:visible}.nm path{stroke-width:1.9}
+.lead{font-size:24px;line-height:32px;font-weight:300;height:64px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;width:calc(var(--p)*260)}
+.kinds button{height:40px;padding:0 15px;border-radius:20px;font-size:16px;background:#ffffff1a}
+.kinds button:hover{background:#ffffff30}.kinds button[aria-pressed="true"]{background:#fff;color:#2a2350;font-weight:500}
+.log,.tool .adds button{border-radius:26px;background:#ffffff2e;box-shadow:inset 0 0 0 1px #ffffff73;font-weight:300;touch-action:manipulation;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.log{width:calc(var(--p)*190);height:72px;font-size:30px}
+.log:hover,.tool .adds button:hover{background:#ffffff42}.log:active,.tool .adds button:active{scale:.97}
+.done{height:22px;font-size:16px;line-height:22px;color:#ffffffd0;font-variant-numeric:tabular-nums}
+.steps{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.steps .fill{fill:#ffffff2b;stroke:none}.steps .edge{stroke-width:2}
+.num{position:absolute;right:calc(var(--cw) + 14px);bottom:calc(var(--fl) + var(--ch)*var(--now) + 12px);font-size:clamp(44px,6.4vw,96px);line-height:1;font-weight:100;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.num small,.sum small{font-size:.34em;font-weight:300;letter-spacing:.01em;margin-left:.3em}
+.tool .gone{opacity:0}  /* drawn into the veil by now, but it still answers a tap */
+
+/* what is said and logged over the chart that grows */
+.talk{position:absolute;right:calc(max(0px,50% - var(--p)*300) + var(--p)*16);top:clamp(130px,19dvh,210px);width:calc(var(--p)*340);display:grid;gap:22px}
+.head{height:112px;font-size:46px;line-height:56px;font-weight:200;letter-spacing:-.005em;white-space:nowrap}
+.adds{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--p)*6)}
+.adds button{height:60px;font-size:22px}
+.sum{height:88px;font-size:88px;line-height:88px;font-weight:100;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+/* the hall */
+.hall{background:url(tower/hl-floor.webp) bottom center/calc(var(--p)*352) calc(var(--p)*40) repeat-x,url(tower/hl-wall.webp) bottom center/calc(var(--p)*352) auto repeat-x;image-rendering:pixelated}
+.horn,.gear,.window{position:absolute}
+.start{--mouth:calc(var(--p)*42);--hx:50%}
+.horn{left:calc(var(--hx) - var(--p)*62);top:calc(var(--mouth) - var(--p)*54);width:calc(var(--p)*124);height:calc(var(--p)*58);background:url(tower/hl-horn.webp) 0 0/100% 100%}
+.gear.a{width:calc(var(--p)*102)}.gear.b{width:calc(var(--p)*76)}.gear.c{width:calc(var(--p)*60)}.hall{--gx:calc(50% - var(--p)*230);--gy:calc(var(--p)*40)}
+.gear.a{left:var(--gx);top:calc(var(--gy) + var(--p)*24)}.gear.b{left:calc(var(--gx) + var(--p)*90);top:var(--gy)}.gear.c{left:calc(var(--gx) - var(--p)*36);top:calc(var(--gy) + var(--p)*16)}
+.window{width:calc(var(--p)*64);height:calc(var(--p)*68);overflow:hidden;background:url(tower/hl-glow.webp) calc(var(--p)*6) calc(var(--p)*6)/calc(var(--p)*52) calc(var(--p)*48) no-repeat}
+.window::after{content:"";position:absolute;inset:0;background:url(tower/hl-win.webp) 0 0/100% 100%}
+.window img{position:absolute;width:calc(var(--p)*124);max-width:none;left:calc(var(--p)*-26);top:calc(var(--p)*-31);clip-path:inset(calc(var(--p)*37) calc(var(--p)*40) calc(var(--p)*11) calc(var(--p)*32))}
+.w1{left:calc(50% - var(--p)*96);top:calc(var(--p)*132)}.w2{right:0;bottom:calc(var(--p)*-32)}.w3{right:calc(var(--p)*78);bottom:calc(var(--p)*-20)}
+.cols{position:absolute;inset:0}
+.cols i{position:absolute;right:calc(var(--i)*var(--cw));bottom:var(--fl);width:var(--cw);height:calc(var(--h)*var(--ch));background:var(--of) 0 calc(100% + var(--i)*var(--ch))/var(--cw) calc(var(--ch)*3) repeat-y;transition:height .24s steps(5)}
+.hall .talk{font-family:var(--pix);-webkit-font-smoothing:none;color:#ffe9c4}
+.hall .head{font-size:48px;font-weight:400;letter-spacing:0;text-shadow:calc(var(--p)*1.5) calc(var(--p)*1.5) 0 #10202e}
+.hall .sum{font-size:64px;font-weight:400;letter-spacing:0;color:var(--gold);text-shadow:calc(var(--p)*2) calc(var(--p)*2) 0 #10202e}.hall .sum small{font-size:32px;font-weight:400;letter-spacing:0;color:#ffe9c4}
+.hall .adds button{font-size:32px;padding:0;--l:#fff0b0;--d:#a85c1c;background:#f0a83c;color:#3a1c18;padding-bottom:4px;box-shadow:inset 0 calc(var(--p)*2) 0 var(--l),inset 0 calc(var(--p)*-4) 0 var(--d),var(--ring),0 calc(var(--p)*5) #0005;touch-action:manipulation;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.hall .adds button:active{translate:0 calc(var(--p)*2)}.hall .adds button:hover{filter:brightness(1.1)}
+
+/* who looks out of the chart: each one comes up from behind a step */
+.guests{pointer-events:none;overflow:hidden}
+.guest{position:absolute;overflow:hidden;width:calc(var(--p)*80);height:calc(var(--p)*90);right:calc(var(--cw)*(var(--i) + .5) - var(--p)*40);bottom:calc(var(--fl) + var(--ch)*var(--h) - var(--p)*1)}
+.guest img{position:absolute;bottom:0;left:0;width:100%;max-width:none;transform:translateY(calc(var(--p)*88));transition:transform .5s steps(11)}.guest img[data-move^="peek"]{width:calc(var(--p)*72);left:calc(var(--p)*4)}
+.guest.up img{transform:none}
+
+.hint{position:absolute;inset:calc(var(--mouth) + 78px) auto auto var(--hx);translate:-50% 0;display:grid;justify-items:center;gap:5px;padding:6px 14px;font-size:16px;line-height:22px;color:#fff;white-space:nowrap;text-shadow:0 1px 8px #0005;pointer-events:auto}
+.hint svg{width:24px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:rise 1.5s ease-in-out infinite}@keyframes rise{50%{translate:0 -5px}}
+.hint.no{animation:no .4s steps(4) 2}
+body:not(.deep) .lift{visibility:hidden}
+
+/* where they arrive: you stand on what you counted */
+#f1 .in{padding-top:calc(var(--p)*40)}
+.pile{position:relative;width:100%}
+.pile .it{position:absolute;left:50%;bottom:calc(var(--y)*var(--p));translate:calc(-50% + var(--x)*var(--p)) 0;visibility:hidden}.pile .it.up{visibility:visible}
+.pile img{display:block;max-width:none;width:calc(var(--w)*var(--p));height:calc(var(--h)*var(--p));image-rendering:pixelated}
+.pile .plate{position:absolute;top:50%;translate:0 -50%;left:calc(100% + var(--p)*10)}.pile .lf .plate{left:auto;right:calc(100% + var(--p)*10)}
+.pile .own .plate{background:#ffd45c;color:#3a1c18}
+.rider{position:absolute;left:50%;bottom:calc(var(--y)*var(--p) - var(--p)*3);margin-left:calc(var(--p)*-40);width:calc(var(--p)*80);height:calc(var(--p)*84);z-index:3}.pile .rider img{--w:80;--h:84}
+.pile .rider .plate{top:auto;right:auto;left:50%;bottom:calc(var(--p)*58);translate:-50% 0;font-size:32px;line-height:40px;padding:0 12px}
+.more{visibility:hidden;position:sticky;bottom:calc(var(--p)*16);z-index:4;display:block;margin:0 96px 0 auto;width:max-content;min-height:calc(var(--f)*1.9);padding:2px calc(var(--p)*10) 6px;font-size:var(--f)}
+#f1.going .more{visibility:visible}
+#f1::after{background:#0c2a24}
+#f1{display:flex;flex-direction:column}#f1 .more{order:2;margin-top:calc(var(--f)*-1.9);translate:0 calc(var(--p)*-16)}
+
+@media (max-width:1399px){.two .gear.b{display:none}}
+@media (max-width:1239px){.talk{right:calc(var(--p)*12)}}
+@media (max-width:1099px){.gear.c{display:none}.talk{width:calc(var(--p)*230)}.adds{grid-template-columns:repeat(2,1fr)}.hall .head{font-size:32px}}
+@media (min-width:720px) and (max-height:799px){.w2,.w3{display:none}.say{--top:120px;--gap:14px}.nm{width:calc(var(--p)*170);height:calc(var(--p)*50)}.nm>*{display:none}.nm .t{display:block;width:calc(var(--p)*170);height:calc(var(--p)*78)}.log{height:60px}.done{display:none}.hint{top:calc(var(--mouth) + 56px)}.talk{top:112px;gap:16px}.sum{height:64px;font-size:64px;line-height:64px}}
+@media (min-width:720px) and (max-height:499px){.start{--hx:66%;--mouth:calc(var(--p)*18)}.say{--top:58px;--gap:8px}.nm{height:calc(var(--p)*44)}.lead{font-size:18px;line-height:24px;height:48px}.kinds button{height:34px}.log{height:48px;font-size:22px}.num{font-size:44px}.hint{top:calc(var(--mouth) + 30px)}.gear,.window{display:none}
+  .talk{top:64px;gap:10px;width:calc(var(--p)*270)}.adds{grid-template-columns:repeat(3,1fr)}.adds button{height:44px;font-size:18px}.hall .adds button{font-size:16px}.head{height:56px;font-size:24px;line-height:28px}.two .sum{display:none}}
+@media (max-width:719px){
+  .start{--mouth:calc(var(--p)*30)}
+  .say{left:50%;translate:-50% 0;width:calc(var(--p)*170);justify-items:center;text-align:center;--top:clamp(158px,24dvh,220px);--gap:clamp(8px,1.9dvh,18px)}
+  .nm{width:100%;height:calc(var(--p)*50);margin:0}.nm>*{display:none}.nm .t{display:block;width:calc(var(--p)*170);height:calc(var(--p)*78)}.nm path{stroke-width:1.7}
+  .lead{font-size:18px;line-height:24px;height:48px}
+  .kinds{flex-wrap:nowrap;width:100%;justify-content:space-between;align-items:center}.kinds button{display:none;padding:0 14px}.kinds button[aria-pressed="true"],.kinds .turn{display:block}.kinds .turn{width:44px;padding:0;font-size:20px}
+  .log{width:100%;height:58px;font-size:25px;border-radius:22px}
+  .talk{right:calc(50% - var(--p)*97);width:calc(var(--p)*176);top:clamp(108px,15dvh,140px);gap:12px;text-align:center}
+  .head{font-size:27px;height:68px;line-height:34px}.hall .head{font-size:var(--h)}
+  .adds{gap:calc(var(--p)*5)}.adds button{height:46px;font-size:18px;border-radius:20px}.hall .adds button{font-size:16px;border-radius:0}
+  .sum{height:60px;font-size:60px;line-height:60px}.hall .sum{font-size:var(--t)}.hall .sum small{font-size:var(--f)}
+  .w2{display:none}.hall{--gx:calc(100% - var(--p)*64);--gy:calc(52% - var(--p)*20)}.gear.b{display:none}.two .w1{left:auto;right:calc(var(--p)*-30);top:calc(var(--p)*24)}.w3{display:none}
+  .hint{top:calc(var(--mouth) + 44px);font-size:15px}
+  .pile .plate{left:calc(100% + var(--p)*6);padding:0 5px}.pile .lf .plate{right:calc(100% + var(--p)*6)}.more{margin-right:82px}
+}
+@media (max-width:719px) and (min-resolution:3dppx){.hall .adds button{font-size:21.3333px}}
+@media (min-width:720px){.kinds .turn,.two .w1{display:none}}
+@media (max-width:719px) and (max-height:699px){.say{--top:128px;--gap:7px}.nm{height:calc(var(--p)*44)}.log{height:50px}.done{display:none}.kinds button{height:36px}.hint{top:calc(var(--mouth) + 30px)}.talk{top:84px;gap:8px}.adds button{height:40px}.sum{height:44px;font-size:44px;line-height:44px}}
