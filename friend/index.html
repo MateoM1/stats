@@ -49,7 +49,8 @@
         <a class="get" id="open"><span class="en">Open in STATS</span><span class="es">Abrir en STATS</span></a>
         <a class="get quiet" data-store><span class="en">Get STATS</span><span class="es">Descargar STATS</span></a>
       </div>
-      <p class="small"><span class="en">New to STATS? Install it, then come back to this page and tap Open in STATS. You can also type the code under Social, Friends, Add friend.</span><span class="es">¿No tienes STATS? Instálala, vuelve a esta página y toca Abrir en STATS. También puedes escribir el código en Social, Amigos, Agregar amigo.</span></p>
+      <p class="small"><span class="en">After installing STATS, tap the invitation again, or come back to this page and tap Open in STATS. You can also type the code under Social, Friends, Add friend.</span><span class="es">Después de instalar STATS, toca otra vez la invitación, o vuelve a esta página y toca Abrir en STATS. También puedes escribir el código en Social, Amigos, Agregar amigo.</span></p>
+      <p class="small elsewhere"><span class="en">STATS is an iPhone app. Open this link on your iPhone.</span><span class="es">STATS es una app para iPhone. Abre este enlace en tu iPhone.</span></p>
     </div>
     <div id="without">
       <h1><span class="en">This link has no code</span><span class="es">Este enlace no trae un código</span></h1>
@@ -71,6 +72,7 @@
     if (!fits) return;
     document.querySelector('.code').textContent = code.slice(0, 4) + ' ' + code.slice(4);
     document.getElementById('open').href = 'stats://friend/' + code;
+    toStore(code);
   }
   addEventListener('hashchange', read);
   read();
